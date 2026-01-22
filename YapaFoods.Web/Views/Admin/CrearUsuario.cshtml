@@ -1,0 +1,38 @@
+﻿@model YapaFoodsF.Models.Usuario
+
+<div class="container mt-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 500px;">
+        <h2 class="fw-bold mb-4 text-center">Registrar Nuevo Usuario</h2>
+
+        <form asp-action="CrearUsuario" method="post">
+            <div class="mb-3">
+                <label class="form-label fw-bold">Nombre Completo</label>
+                <input asp-for="Nombre" class="form-control" placeholder="Ej. Juan Pérez" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Correo Institucional</label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="ejemplo@udla.edu.ec" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Contraseña</label>
+                <input asp-for="PasswordHash" type="password" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Rol en el Sistema</label>
+                <select asp-for="RolID" class="form-select" required>
+                    <option value="1">Administrador (Rojo)</option>
+                    <option value="2">Comerciante (Celeste)</option>
+                    <option value="3" selected>Estudiante (Gris)</option>
+                </select>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-warning fw-bold">Guardar Usuario</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,94 @@
+﻿@model IEnumerable<YapaFoodsF.Models.Oferta>
+
+@{
+    ViewData["Title"] = "Inicio - Yapa Foods";
+}
+
+@* --- BANNER PRINCIPAL --- *@
+<div class="p-5 mb-4 bg-dark text-white rounded-3 shadow-lg text-center"
+     style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;">
+    <div class="container-fluid py-5">
+        <h1 class="display-3 fw-bold text-warning">ZERO WASTE</h1>
+        <p class="fs-4 italic font-cursive">"La comida no se tira, se comparte."</p>
+
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mt-4">
+            <a href="#ofertas" class="btn btn-warning btn-lg px-4 gap-3 fw-bold">Ver Ofertas y Promociones</a>
+            <button type="button" class="btn btn-outline-light btn-lg px-4">¿Cómo funciona?</button>
+        </div>
+    </div>
+</div>
+
+@* --- SECCIÓN DE INFORMACIÓN (TARJETAS PEQUEÑAS) --- *@
+<div class="container mt-5 mb-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4">
+                <div class="text-warning mb-3"><i class="fas fa-percent fa-3x"></i></div>
+                <h5 class="fw-bold">Ofertas Hoy</h5>
+                <p class="text-muted small">Packs sorpresa con hasta 70% de descuento.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4">
+                <div class="text-warning mb-3"><i class="fas fa-store fa-3x"></i></div>
+                <h5 class="fw-bold">Locales Aliados</h5>
+                <p class="text-muted small">Explora los restaurantes de la UDLA.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4">
+                <div class="text-warning mb-3"><i class="fas fa-map-marker-alt fa-3x"></i></div>
+                <h5 class="fw-bold">Cerca de mí</h5>
+                <p class="text-muted small">Encuentra comida salvada a pocos pasos.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* --- SECCIÓN DINÁMICA DE OFERTAS REALES --- *@
+<div class="container mt-5" id="ofertas">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark">Descubre estas opciones</h2>
+        <span class="badge bg-warning text-dark p-2">¡Nuevas hoy!</span>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                    @* Foto real del producto *@
+                    <img src="@item.ImagenUrl" class="card-img-top" alt="@item.Titulo" style="height: 220px; object-fit: cover;">
+
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="card-title fw-bold">@item.Titulo</h5>
+                            <span class="badge bg-success">@item.Cantidad Disponible</span>
+                        </div>
+                        <p class="card-text text-muted">@item.Descripcion</p>
+
+                        <div class="d-flex align-items-center gap-2 mt-3">
+                            @* Precio original tachado *@
+                            <span class="text-decoration-line-through text-muted small">$@item.PrecioOriginal</span>
+                            @* El precio Yapa en grande *@
+                            <span class="fs-4 fw-bold text-success">$@item.PrecioYapa</span>
+                        </div>
+                    </div>
+
+                   
+                    <div class="card-footer bg-white border-0 pb-4">
+                
+                        <form asp-controller="Reservas" asp-action="Reservar" method="post">
+                           
+                            <input type="hidden" name="ofertaId" value="@item.OfertaID" />
+
+                            <button type="submit" class="btn btn-warning w-100 fw-bold shadow-sm">
+                                ¡Lo quiero!
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

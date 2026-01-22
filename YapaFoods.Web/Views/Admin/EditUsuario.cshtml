@@ -1,0 +1,31 @@
+﻿@model YapaFoodsF.Models.Usuario
+
+<div class="container mt-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 500px;">
+        <h2 class="fw-bold mb-4 text-center">Editar Usuario</h2>
+        <form asp-action="EditUsuario" method="post">
+            <input type="hidden" asp-for="UsuarioID" /> @* VITAL: No borres esto *@
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Nombre</label>
+                <input asp-for="Nombre" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Email</label>
+                <input asp-for="Email" type="email" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Rol</label>
+                <select asp-for="RolID" class="form-select">
+                    <option value="1">Admin</option>
+                    <option value="2">Comerciante</option>
+                    <option value="3">Estudiante</option>
+                </select>
+            </div>
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary fw-bold">Guardar Cambios</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>

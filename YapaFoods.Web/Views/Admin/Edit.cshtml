@@ -1,0 +1,47 @@
+﻿@model YapaFoodsF.Models.Local
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 shadow p-4 bg-white rounded">
+            @* 1. Título corregido *@
+            <h2 class="fw-bold mb-4">Editar Local</h2>
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <form asp-action="Edit" method="post">
+                @* 2. ID necesario para que la API sepa a quién editar *@
+                <input type="hidden" asp-for="LocalID" />
+
+                @* 3. Ambas coordenadas ocultas sin 'value="0"' para no sobreescribir con cero *@
+                <input type="hidden" asp-for="Latitud" />
+                <input type="hidden" asp-for="Longitud" />
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre del Establecimiento</label>
+                    <input asp-for="Nombre" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Dirección Exacta</label>
+                    <input asp-for="Direccion" class="form-control" />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Teléfono</label>
+                        <input asp-for="Telefono" class="form-control" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Horario</label>
+                        <input asp-for="HorarioAtencion" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-warning">Guardar Cambios</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

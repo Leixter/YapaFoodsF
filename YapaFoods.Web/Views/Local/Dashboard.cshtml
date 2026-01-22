@@ -1,0 +1,47 @@
+﻿@model IEnumerable<YapaFoodsF.Models.Oferta>
+
+<div class="container mt-5">
+    <div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+        <h1 class="display-5 fw-bold text-success">¡Bienvenido a tu Panel!</h1>
+        <div class="d-flex gap-3 mt-4">
+            <a asp-controller="Ofertas" asp-action="Create" class="btn btn-warning btn-lg fw-bold">
+                Publicar Nueva Yapa
+            </a>
+        </div>
+    </div>
+
+    <h3 class="fw-bold mb-3">Mis Ofertas Activas</h3>
+    <table class="table table-hover shadow-sm bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Precio Original</th>
+                <th class="text-success">Precio Yapa</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Titulo</td>
+                    <td>$@item.PrecioOriginal</td>
+                    <td class="fw-bold text-success">$@item.PrecioYapa</td>
+                    <td>@item.Cantidad</td>
+                    <td>
+                        @* Aquí es donde te daba el error: ahora ya conoce a 'item' *@
+                        @if (!string.IsNullOrEmpty(item.ImagenUrl))
+                        {
+                            <img src="@item.ImagenUrl" style="width: 50px; height: 50px; object-fit: cover;" class="rounded" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">Sin foto</span>
+                        }
+                    </td>
+                </tr>
+            }   
+        </tbody>
+      
+    </table>
+</div>

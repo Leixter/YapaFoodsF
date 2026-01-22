@@ -1,0 +1,93 @@
+﻿@model YapaFoods.Web.Models.AdminViewModel
+
+<div class="container mt-4">
+    @* --- SECCIÓN 1: GESTIÓN DE LOCALES --- *@
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">Panel de Administración</h1>
+        @* Este botón ahora funciona gracias al [HttpGet] Create *@
+        <a asp-action="Create" class="btn btn-warning fw-bold">+ Agregar Nuevo Local</a>
+    </div>
+
+    <table class="table table-hover shadow-sm bg-white rounded border">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Nombre del Local</th>
+                <th>Dirección</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Locales)
+            {
+                <tr>
+                    <td>@item.LocalID</td>
+                    <td>@item.Nombre</td>
+                    <td>@item.Direccion</td>
+                    <td class="text-center">
+                        <div class="d-flex justify-content-center gap-2">
+                            <a asp-action="Edit" asp-route-id="@item.LocalID" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-edit"></i> Editar
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.LocalID" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar este local?')">
+                                <i class="fas fa-trash-alt"></i> Eliminar
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @* --- SECCIÓN 2: GESTIÓN DE USUARIOS --- *@
+    <hr class="my-5" />
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Gestión de Usuarios</h2>
+        @* Este botón ahora funciona gracias al [HttpGet] CrearUsuario *@
+        <a asp-action="CrearUsuario" class="btn btn-dark"><i class="fas fa-user-plus"></i> + Agregar Usuario</a>
+    </div>
+
+    <table class="table table-hover shadow-sm bg-white rounded border">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var usuario in Model.Usuarios)
+            {
+                <tr>
+                    <td>@usuario.UsuarioID</td>
+                    <td>@usuario.Nombre</td>
+                    <td>@usuario.Email</td>
+                    <td>
+                        @* Etiquetas de colores basadas en RolID de la base de datos *@
+                        <span class="badge @(usuario.RolID == 1 ? "bg-danger" : usuario.RolID == 2 ? "bg-info" : "bg-secondary")">
+                            @(usuario.RolID == 1 ? "Admin" : usuario.RolID == 2 ? "Comerciante" : "Estudiante")
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        <div class="d-flex justify-content-center gap-2">
+                            @* Botón para cargar el formulario de edición *@
+                            <a asp-action="EditUsuario" asp-route-id="@usuario.UsuarioID" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-edit"></i> Editar
+                            </a>
+
+                            @* Formulario para eliminar usuario vía POST *@
+                            <form asp-action="EliminarUsuario" asp-route-id="@usuario.UsuarioID" method="post" onsubmit="return confirm('¿Seguro que quieres borrar a @usuario.Nombre?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash"></i> Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
